@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - SmartFarm</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="auth-body">
+  <div class="auth-card">
+    <h2>🌱 Create Account</h2>
+
+    <input id="username" placeholder="Username" class="auth-input" autocomplete="username"/>
+    <input id="password" type="password" placeholder="Password" class="auth-input" autocomplete="new-password"/>
+    <input id="confirm" type="password" placeholder="Confirm Password" class="auth-input" autocomplete="new-password"/>
+
+    <button id="registerBtn" class="btn btn-primary auth-btn">
+      Register
+    </button>
+
+    <p class="muted">
+      Already have account?
+      <a href="login.html" class="link">Login</a>
+    </p>
+
+    <p id="msg" class="auth-msg"></p>
+  </div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    const usernameEl = document.getElementById("username");
+    const passwordEl = document.getElementById("password");
+    const confirmEl  = document.getElementById("confirm");
+    const msgEl      = document.getElementById("msg");
+    const btnEl      = document.getElementById("registerBtn");
+
+    function setMsg(text, ok=false){
+      msgEl.style.color = ok ? "lightgreen" : "#f87171";
+      msgEl.textContent = text;
+    }
+
+    async function register(){
+      const u = usernameEl.value.trim();
+      const p = passwordEl.value;
+      const c = confirmEl.value;
+
+      // 1) 基本校验
+      if(!u || !p || !c){
+        setMsg("⚠️ Please fill in all username and password fields.");
+        return;
+      }
+      if(p !== c){
+        setMsg("❌ The passwords do not match.");
+        return;
+      }
+      if(p.length < 6){
+        setMsg("⚠️ Password must be at least 6 characters long.");
+        return;
+      }
+
+
+      // 2) 禁止重复点击
+      btnEl.disabled = true;
+      btnEl.textContent = "Registering...";
+
+      try{
+        const res = await fetch(`${API_BASE}/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: u, password: p })
+        });
+
+        // 3) 读取后端返回（成功/失败都读出来，便于显示原因）
+        const raw = await res.text();
+        let data = null;
+        try { data = raw ? JSON.parse(raw) : null; } catch(e) {}
+
+        if(res.ok){
+          setMsg("Register Successfully！Skip to login in 1.5 seconds…", true);
+          setTimeout(()=> window.location = "login.html", 1500);
+        } else {
+          // FastAPI 常见错误格式：{"detail":"..."} 或 {"detail":[...]}
+          const detail = data?.detail
+            ? (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail))
+            : raw;
+
+          setMsg("❌ Register Unsuccessfully：" + (detail || `HTTP ${res.status}`));
+        }
+      } catch(err){
+        // 4) 网络错误（常见：后端没开 / 端口不对 / CORS / 前端file://限制）
+        setMsg("❌ Network request failed");
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = "Register";
+      }
+    }
+
+    // 点击按钮注册
+    btnEl.addEventListener("click", register);
+
+    // 回车也能注册
+    [usernameEl, passwordEl, confirmEl].forEach(el=>{
+      el.addEventListener("keydown", (e)=>{
+        if(e.key === "Enter") register();
+      });
+    });
+  </script>
+</body>
+</html>

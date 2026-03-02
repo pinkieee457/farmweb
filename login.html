@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login - SmartFarm</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-card">
+  <h2>🌿 SmartFarm Login</h2>
+
+  <input id="username" placeholder="Username" class="auth-input"/>
+  <input id="password" type="password" placeholder="Password" class="auth-input"/>
+
+  <button onclick="login()" class="btn btn-primary auth-btn">
+    Login
+  </button>
+
+  <p class="muted">
+    No account?
+    <a href="register.html" class="link">Register</a>
+  </p>
+
+  <p id="msg" class="auth-msg"></p>
+</div>
+
+<script>
+async function login(){
+  const u = username.value.trim();
+  const p = password.value.trim();
+
+  if(!u || !p){
+    msg.innerText="Enter username & password";
+    return;
+  }
+
+  const form = new FormData();
+  form.append("username",u);
+  form.append("password",p);
+
+  const res = await fetch("http://127.0.0.1:8000/login",{
+    method:"POST",
+    body:form
+  });
+
+  const data = await res.json();
+
+  if(res.ok){
+    console.log("TOKEN:",data.access_token);
+
+    localStorage.setItem("token",data.access_token);
+
+    // ⭐确认存成功
+    console.log("Saved:",localStorage.getItem("token"));
+
+    window.location="index.html";
+  }else{
+    msg.innerText="Login failed";
+  }
+}
+</script>
+
+
+
+
+</body>
+</html>

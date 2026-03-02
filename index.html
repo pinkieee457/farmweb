@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartFarm Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">🌿</div>
+        <div class="brand-text">
+          <div class="brand-name">SmartFarm</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item active" href="#">
+          <span class="nav-ico">📊</span><span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-ico">📟</span><span>Devices</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-ico">💧</span><span>Irrigation</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-ico">⚠️</span><span>Alerts</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-ico">⚙️</span><span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="tiny">
+          <div class="dot online"></div>
+          <span>Gateway Online</span>
+        </div>
+        <button class="btn btn-ghost" onclick="logout()">Log out</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">
+            <h1>Dashboard</h1>
+            <p class="muted">Real-time Monitoring · Smart Irrigation · Alert Management</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="field">
+            <label class="field-label">Farm</label>
+            <select class="select">
+              <option>Test Farm</option>
+              <option>Greenhouse A</option>
+              <option>Field B</option>
+            </select>
+          </div>
+
+          <div class="chip">
+            <span class="chip-ico">🕒</span>
+            <span id="nowTime">--:--</span>
+          </div>
+
+          <div class="avatar">
+            <div class="avatar-circle">MW</div>
+            <div class="avatar-meta">
+              <div class="avatar-name">--</div>
+              <div class="avatar-sub muted">Engineer</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <section class="content">
+
+        <!-- ✅ Location（放在最上面） -->
+        <section class="grid">
+          <article class="card">
+            <div class="card-head">
+              <div class="card-title">📍 Location</div>
+              <div class="muted" id="locMsg"></div>
+            </div>
+
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <input id="lat" placeholder="Latitude" style="min-width:140px;"/>
+              <input id="lon" placeholder="Longitude" style="min-width:140px;"/>
+
+              <button class="btn" onclick="useMyLocation()">Use My Location</button>
+              <button class="btn btn-primary" onclick="updateWeather()">Update Weather</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="grid kpi">
+          <article class="card kpi-card">
+            <div class="card-head">
+              <div class="card-title">Soil Moisture</div>
+              <div class="badge badge-ok" id="soilBadge">Normal</div>
+            </div>
+            <div class="kpi-value"><span id="soilVal">--</span><span class="kpi-unit">%</span></div>
+            <div class="kpi-sub muted">Last update: <span id="lastUpdate">--</span></div>
+            <div class="kpi-mini">
+              <span class="mini-label">Threshold</span>
+              <span class="mini-value">30% ~ 55%</span>
+            </div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="card-head">
+              <div class="card-title">Temperature</div>
+              <div class="badge badge-warn" id="tempBadge">Warm</div>
+            </div>
+            <div class="kpi-value"><span id="tempVal">--</span><span class="kpi-unit">°C</span></div>
+            <div class="kpi-sub muted">From Open-Meteo</div>
+            <div class="kpi-mini">
+              <span class="mini-label">Comfort</span>
+              <span class="mini-value">18°C ~ 28°C</span>
+            </div>
+          </article>
+
+          <article class="card kpi-card">
+
+        <div class="card-head">
+          <div class="card-title">Tensiometer</div>
+          <div class="badge badge-ok" id="tensionBadge">Optimal</div>
+        </div>
+
+        <div class="kpi-value">
+          <span id="tensionVal">--</span>
+          <span class="kpi-unit"> kPa</span>
+        </div>
+
+        <div class="kpi-sub muted">
+          Soil water tension
+        </div>
+
+        <div class="kpi-mini">
+          <span class="mini-label">Range</span>
+          <span class="mini-value">10–40 kPa</span>
+        </div>
+
+      </article>
+
+
+          <article class="card kpi-card">
+            <div class="card-head">
+              <div class="card-title">Rainfall</div>
+              <div class="badge badge-info">Forecast</div>
+            </div>
+            <div class="kpi-value"><span id="rainVal">--</span><span class="kpi-unit"> mm</span></div>
+            <div class="kpi-sub muted">From Open-Meteo</div>
+            <div class="kpi-mini">
+              <span class="mini-label">Irrigation</span>
+              <span class="mini-value" id="irriHint">--</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Charts + Panels -->
+        <section class="grid panels">
+          <article class="card chart">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Soil Moisture Trend</div>
+                <div class="muted">过去 24h</div>
+              </div>
+              <div class="seg">
+                <button class="seg-btn active">24h</button>
+                <button class="seg-btn">7d</button>
+                <button class="seg-btn">30d</button>
+              </div>
+            </div>
+            <div class="chart-area">
+              <div class="placeholder">
+                <div class="ph-icon">📈</div>
+                <div class="ph-title">Chart Placeholder</div>
+                <div class="ph-sub muted">下一步接 Chart.js / ECharts</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card actions">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Quick Actions</div>
+                <div class="muted">常用操作</div>
+              </div>
+            </div>
+
+            <div class="action-list">
+              <div class="action-item">
+                <div class="action-left">
+                  <div class="action-ico">💧</div>
+                  <div>
+                    <div class="action-title">Start Irrigation</div>
+                    <div class="muted">Open pump for 10 minutes</div>
+                  </div>
+                </div>
+                <button class="btn btn-primary">Start</button>
+              </div>
+
+              <div class="action-item">
+                <div class="action-left">
+                  <div class="action-ico">⏱️</div>
+                  <div>
+                    <div class="action-title">Schedule</div>
+                    <div class="muted">Set daily watering plan</div>
+                  </div>
+                </div>
+                <button class="btn">Set</button>
+              </div>
+
+              <div class="action-item">
+                <div class="action-left">
+                  <div class="action-ico">🧠</div>
+                  <div>
+                    <div class="action-title">Run AI Suggestion</div>
+                    <div class="muted">Predict moisture & recommend</div>
+                  </div>
+                </div>
+                <button class="btn">Run</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-foot">
+              <div class="tiny">
+                <div class="dot offline"></div>
+                <span>Valve #2 Offline</span>
+              </div>
+              <a class="link" href="#">Troubleshoot</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Tables -->
+        <section class="grid tables">
+          <article class="card table-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Devices</div>
+                <div class="muted">状态概览</div>
+              </div>
+              <button class="btn btn-ghost">Add</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Device</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Last Seen</th>
+                    <th class="t-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="dot online"></span> Soil Sensor #1</td>
+                    <td>Sensor</td>
+                    <td><span class="pill ok">Online</span></td>
+                    <td class="muted">2 min ago</td>
+                    <td class="t-right"><a class="link" href="#">View</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="dot online"></span> Weather Node</td>
+                    <td>Sensor</td>
+                    <td><span class="pill ok">Online</span></td>
+                    <td class="muted">5 min ago</td>
+                    <td class="t-right"><a class="link" href="#">View</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="dot offline"></span> Valve #2</td>
+                    <td>Actuator</td>
+                    <td><span class="pill warn">Offline</span></td>
+                    <td class="muted">3 hours ago</td>
+                    <td class="t-right"><a class="link" href="#">Fix</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card table-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Alerts</div>
+                <div class="muted">最新预警</div>
+              </div>
+              <button class="btn btn-ghost">Clear</button>
+            </div>
+
+            <div class="alert-list">
+              <div class="alert-item">
+                <div class="alert-ico warn">⚠️</div>
+                <div class="alert-body">
+                  <div class="alert-title">Temperature high</div>
+                  <div class="muted">29.8°C, consider ventilation</div>
+                </div>
+                <div class="alert-time muted">10m</div>
+              </div>
+
+              <div class="alert-item">
+                <div class="alert-ico danger">🔥</div>
+                <div class="alert-body">
+                  <div class="alert-title">Soil moisture dropping</div>
+                  <div class="muted">Below 32% for 1 hour</div>
+                </div>
+                <div class="alert-time muted">1h</div>
+              </div>
+
+              <div class="alert-item">
+                <div class="alert-ico info">ℹ️</div>
+                <div class="alert-body">
+                  <div class="alert-title">Rain forecast</div>
+                  <div class="muted">1–3mm expected next 12h</div>
+                </div>
+                <div class="alert-time muted">2h</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <footer class="footer muted">
+          © 2026 SmartFarm · MVP UI (HTML/CSS)
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ===== Clock =====
+    function pad2(n){ return String(n).padStart(2,'0'); }
+    function tick(){
+      const d = new Date();
+      document.getElementById('nowTime').textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    tick();
+    setInterval(tick, 1000 * 10);
+
+    // ===== Auth (统一只用 token) =====
+    async function loadUser(){
+      const token = localStorage.getItem("token");
+      if(!token){
+        window.location = "login.html";
+        return;
+      }
+
+      const res = await fetch("http://127.0.0.1:8000/me",{
+        headers:{ Authorization:`Bearer ${token}` }
+      });
+
+      if(!res.ok){
+        localStorage.removeItem("token");
+        window.location = "login.html";
+        return;
+      }
+
+      const data = await res.json();
+      document.querySelector(".avatar-name").innerText = data.username;
+    }
+
+    function logout(){
+      localStorage.removeItem("token");
+      window.location = "login.html";
+    }
+
+// ===== Location =====
+function useMyLocation(){
+  const msg = document.getElementById("locMsg");
+
+  msg.textContent = "Locating...";
+
+  if(!navigator.geolocation){
+    msg.textContent = "Geolocation not supported";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (pos)=>{
+      document.getElementById("lat").value =
+        pos.coords.latitude.toFixed(4);
+
+      document.getElementById("lon").value =
+        pos.coords.longitude.toFixed(4);
+
+      msg.textContent = "Location ready ✅";
+    },
+    (err)=>{
+      msg.textContent = "Location denied / failed";
+      console.log(err);
+    }
+  );
+}
+
+
+
+    // ===== Weather (call backend /weather) =====
+async function updateWeather(){
+
+  const msg = document.getElementById("locMsg");
+
+  const latInput = document.getElementById("lat");
+  const lonInput = document.getElementById("lon");
+
+  const lat = parseFloat(latInput.value);
+  const lon = parseFloat(lonInput.value);
+
+  // ---------- 校验 ----------
+  if(Number.isNaN(lat) || Number.isNaN(lon)){
+    msg.textContent = "Please enter valid lat/lon";
+    return;
+  }
+
+  msg.textContent = "Fetching weather...";
+
+  try{
+
+    // ---------- 请求后端 ----------
+    const res = await fetch("http://127.0.0.1:8000/fetch_weather",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({
+        latitude: lat,
+        longitude: lon
+      })
+    });
+
+    if(!res.ok){
+      msg.textContent = "Backend error";
+      return;
+    }
+
+    const data = await res.json();
+
+    console.log("Weather data:", data);
+
+    // ---------- 更新KPI ----------
+    document.getElementById("tempVal").textContent =
+      Number(data.temperature).toFixed(1);
+
+    document.getElementById("rainVal").textContent =
+      Number(data.rain).toFixed(1);
+
+    document.getElementById("lightVal").textContent =
+      Math.round(Number(data.light));
+
+    // ---------- Soil moisture（临时估算版）----------
+    // 👉 以后你直接替换成 LSTM 预测值
+    let estSoil =
+      50
+      + data.rain * 2.5
+      - data.temperature * 0.4;
+
+    estSoil = Math.max(0, Math.min(100, estSoil));
+
+    document.getElementById("soilVal").textContent =
+      estSoil.toFixed(0);
+
+    // ---------- 灌溉建议 ----------
+    let hint = "";
+
+    if(estSoil < 30){
+      hint = "Urgent irrigation +20%";
+    }
+    else if(estSoil < 40){
+      hint = "Increase +10%";
+    }
+    else if(estSoil < 55){
+      hint = "Maintain";
+    }
+    else{
+      hint = "Reduce -15%";
+    }
+
+    document.getElementById("irriHint").textContent = hint;
+
+    // ---------- 更新时间 ----------
+    document.getElementById("lastUpdate").textContent =
+      new Date().toLocaleTimeString();
+
+    msg.textContent = "Updated ✅";
+
+  }catch(e){
+
+    console.log(e);
+    msg.textContent = "Network error";
+
+  }
+}
+
+
+    // ===== init =====
+    window.onload = ()=>{
+      loadUser();
+      useMyLocation();
+      // 如果你想自动更新天气：可以在定位成功后点按钮，或你自己手动点
+      // updateWeather();
+    };
+  </script>
+</body>
+</html>
