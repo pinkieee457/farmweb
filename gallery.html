@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFarm Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body data-page="gallery">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SF</div>
+        <div>
+          <div class="brand-name">SmartFarm</div>
+          <div class="brand-sub">Role-Based Operations</div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">--</div>
+        <div>
+          <div class="profile-name" id="profileName">--</div>
+          <div class="profile-role" id="profileRole">--</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="navMenu"></nav>
+
+      <div class="sidebar-foot">
+        <div class="status-line">
+          <span class="status-dot is-online"></span>
+          <span>Gateway Online</span>
+        </div>
+        <button class="btn btn-ghost w-full" id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="context-bar">
+        <div>
+          <h1 id="contextTitle">Loading...</h1>
+          <p class="muted" id="contextSubtitle">Loading access context...</p>
+        </div>
+
+        <div class="context-controls">
+          <label class="field">
+            <span>Farm</span>
+            <select id="farmSelector"></select>
+          </label>
+
+          <label class="field">
+            <span>Plot / Zone</span>
+            <select id="plotSelector"></select>
+          </label>
+
+          <label class="field">
+            <span>Time Range</span>
+            <select id="timeRange">
+              <option value="24h">Last 24h</option>
+              <option value="7d">Last 7d</option>
+              <option value="30d">Last 30d</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="context-chips">
+          <div class="chip" id="accountChip">Account: --</div>
+          <div class="chip" id="roleChip">Role: --</div>
+          <div class="chip" id="alertChip">Alerts: --</div>
+          <div class="chip" id="weatherChip">Weather: --</div>
+          <div class="chip" id="clockChip">--:--</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-root" id="pageRoot"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

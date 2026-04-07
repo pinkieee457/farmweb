@@ -1,0 +1,18 @@
+[Unit]
+Description=SmartFarm FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User=smartfarm
+Group=www-data
+WorkingDirectory=/var/www/smartfarm/current
+EnvironmentFile=/etc/smartfarm/smartfarm.env
+ExecStart=/bin/bash /var/www/smartfarm/current/deploy/start_backend.sh
+Restart=always
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,589 @@
+{
+  "devices": {
+    "arduino_wifi_north_01": {
+      "device_id": "arduino_wifi_north_01",
+      "name": "Arduino WiFi North 01",
+      "device_type": "Sensor",
+      "protocol": "wifi",
+      "farm_id": "green_valley",
+      "plot_id": "gv_north",
+      "metrics": [
+        "battery",
+        "humidity",
+        "rssi",
+        "snr",
+        "temperature"
+      ],
+      "firmware": "",
+      "device_key": "wifi-demo-key",
+      "device_mode": "simulated",
+      "registered_at": "2026-03-18T10:16:23Z",
+      "last_seen_at": "2026-03-18T10:19:06Z",
+      "first_telemetry_at": "2026-03-18T10:16:23Z",
+      "last_telemetry_at": "2026-03-18T10:19:06Z",
+      "telemetry_count": 32,
+      "connection_state": "connected",
+      "status": "online",
+      "latest_reading": {
+        "timestamp": "2026-03-18T10:19:06Z",
+        "temperature": 22.32,
+        "humidity": 62.49,
+        "battery": 81.9,
+        "rssi": -91.0,
+        "snr": 10.7
+      }
+    },
+    "lora_field_node_01": {
+      "device_id": "lora_field_node_01",
+      "name": "LoRa Field Node 01",
+      "device_type": "Sensor",
+      "protocol": "lora",
+      "farm_id": "green_valley",
+      "plot_id": "gv_south",
+      "metrics": [
+        "battery",
+        "humidity",
+        "rssi",
+        "snr",
+        "temperature"
+      ],
+      "firmware": "",
+      "device_key": "lora-demo-key",
+      "device_mode": "simulated",
+      "registered_at": "2026-03-18T10:16:23Z",
+      "last_seen_at": "2026-03-18T10:19:06Z",
+      "first_telemetry_at": "2026-03-18T10:16:23Z",
+      "last_telemetry_at": "2026-03-18T10:19:06Z",
+      "telemetry_count": 32,
+      "connection_state": "connected",
+      "status": "online",
+      "latest_reading": {
+        "timestamp": "2026-03-18T10:19:06Z",
+        "temperature": 22.43,
+        "humidity": 60.47,
+        "battery": 97.4,
+        "rssi": -64.8,
+        "snr": 11.0
+      }
+    }
+  },
+  "telemetry": {
+    "arduino_wifi_north_01": [
+      {
+        "timestamp": "2026-03-18T10:16:23Z",
+        "temperature": 24.6,
+        "humidity": 63.2,
+        "battery": 91.0,
+        "rssi": -68.0,
+        "snr": 8.4
+      },
+      {
+        "timestamp": "2026-03-18T10:16:35Z",
+        "temperature": 24.06,
+        "humidity": 58.7,
+        "battery": 74.6,
+        "rssi": -76.8,
+        "snr": 7.8
+      },
+      {
+        "timestamp": "2026-03-18T10:16:40Z",
+        "temperature": 22.69,
+        "humidity": 62.15,
+        "battery": 80.9,
+        "rssi": -53.0,
+        "snr": 8.2
+      },
+      {
+        "timestamp": "2026-03-18T10:16:45Z",
+        "temperature": 21.94,
+        "humidity": 58.17,
+        "battery": 74.9,
+        "rssi": -79.8,
+        "snr": 9.4
+      },
+      {
+        "timestamp": "2026-03-18T10:16:50Z",
+        "temperature": 21.89,
+        "humidity": 56.85,
+        "battery": 79.2,
+        "rssi": -93.1,
+        "snr": 10.0
+      },
+      {
+        "timestamp": "2026-03-18T10:16:55Z",
+        "temperature": 23.02,
+        "humidity": 61.22,
+        "battery": 79.8,
+        "rssi": -81.6,
+        "snr": 10.5
+      },
+      {
+        "timestamp": "2026-03-18T10:17:00Z",
+        "temperature": 24.08,
+        "humidity": 59.69,
+        "battery": 93.3,
+        "rssi": -61.5,
+        "snr": 7.5
+      },
+      {
+        "timestamp": "2026-03-18T10:17:05Z",
+        "temperature": 22.22,
+        "humidity": 63.49,
+        "battery": 93.0,
+        "rssi": -77.3,
+        "snr": 6.8
+      },
+      {
+        "timestamp": "2026-03-18T10:17:10Z",
+        "temperature": 23.2,
+        "humidity": 57.06,
+        "battery": 94.3,
+        "rssi": -91.0,
+        "snr": 11.8
+      },
+      {
+        "timestamp": "2026-03-18T10:17:15Z",
+        "temperature": 22.28,
+        "humidity": 57.56,
+        "battery": 80.7,
+        "rssi": -72.1,
+        "snr": 8.6
+      },
+      {
+        "timestamp": "2026-03-18T10:17:20Z",
+        "temperature": 24.58,
+        "humidity": 57.26,
+        "battery": 83.5,
+        "rssi": -74.2,
+        "snr": 8.1
+      },
+      {
+        "timestamp": "2026-03-18T10:17:25Z",
+        "temperature": 22.82,
+        "humidity": 64.04,
+        "battery": 93.0,
+        "rssi": -81.0,
+        "snr": 5.9
+      },
+      {
+        "timestamp": "2026-03-18T10:17:30Z",
+        "temperature": 23.52,
+        "humidity": 59.93,
+        "battery": 77.0,
+        "rssi": -54.3,
+        "snr": 5.6
+      },
+      {
+        "timestamp": "2026-03-18T10:17:35Z",
+        "temperature": 24.57,
+        "humidity": 59.52,
+        "battery": 81.5,
+        "rssi": -71.1,
+        "snr": 6.3
+      },
+      {
+        "timestamp": "2026-03-18T10:17:40Z",
+        "temperature": 22.46,
+        "humidity": 61.72,
+        "battery": 72.4,
+        "rssi": -92.9,
+        "snr": 7.2
+      },
+      {
+        "timestamp": "2026-03-18T10:17:45Z",
+        "temperature": 22.86,
+        "humidity": 64.1,
+        "battery": 74.2,
+        "rssi": -73.5,
+        "snr": 7.0
+      },
+      {
+        "timestamp": "2026-03-18T10:17:50Z",
+        "temperature": 22.67,
+        "humidity": 57.55,
+        "battery": 96.2,
+        "rssi": -90.8,
+        "snr": 7.1
+      },
+      {
+        "timestamp": "2026-03-18T10:17:55Z",
+        "temperature": 24.49,
+        "humidity": 60.06,
+        "battery": 92.8,
+        "rssi": -85.0,
+        "snr": 10.4
+      },
+      {
+        "timestamp": "2026-03-18T10:18:00Z",
+        "temperature": 22.54,
+        "humidity": 61.0,
+        "battery": 93.8,
+        "rssi": -77.7,
+        "snr": 6.4
+      },
+      {
+        "timestamp": "2026-03-18T10:18:06Z",
+        "temperature": 24.78,
+        "humidity": 62.65,
+        "battery": 78.1,
+        "rssi": -84.1,
+        "snr": 5.9
+      },
+      {
+        "timestamp": "2026-03-18T10:18:11Z",
+        "temperature": 24.74,
+        "humidity": 58.95,
+        "battery": 86.1,
+        "rssi": -75.7,
+        "snr": 7.9
+      },
+      {
+        "timestamp": "2026-03-18T10:18:16Z",
+        "temperature": 21.76,
+        "humidity": 64.97,
+        "battery": 80.5,
+        "rssi": -51.5,
+        "snr": 11.9
+      },
+      {
+        "timestamp": "2026-03-18T10:18:21Z",
+        "temperature": 22.15,
+        "humidity": 58.62,
+        "battery": 86.0,
+        "rssi": -54.1,
+        "snr": 5.8
+      },
+      {
+        "timestamp": "2026-03-18T10:18:26Z",
+        "temperature": 23.18,
+        "humidity": 62.06,
+        "battery": 79.1,
+        "rssi": -54.9,
+        "snr": 9.2
+      },
+      {
+        "timestamp": "2026-03-18T10:18:31Z",
+        "temperature": 22.8,
+        "humidity": 63.71,
+        "battery": 92.9,
+        "rssi": -61.8,
+        "snr": 10.5
+      },
+      {
+        "timestamp": "2026-03-18T10:18:36Z",
+        "temperature": 22.42,
+        "humidity": 63.54,
+        "battery": 97.5,
+        "rssi": -60.4,
+        "snr": 9.8
+      },
+      {
+        "timestamp": "2026-03-18T10:18:41Z",
+        "temperature": 21.47,
+        "humidity": 58.49,
+        "battery": 91.0,
+        "rssi": -59.3,
+        "snr": 8.4
+      },
+      {
+        "timestamp": "2026-03-18T10:18:46Z",
+        "temperature": 22.7,
+        "humidity": 60.39,
+        "battery": 76.6,
+        "rssi": -65.5,
+        "snr": 6.1
+      },
+      {
+        "timestamp": "2026-03-18T10:18:51Z",
+        "temperature": 22.73,
+        "humidity": 61.99,
+        "battery": 77.9,
+        "rssi": -84.6,
+        "snr": 5.5
+      },
+      {
+        "timestamp": "2026-03-18T10:18:56Z",
+        "temperature": 23.6,
+        "humidity": 63.12,
+        "battery": 92.9,
+        "rssi": -90.4,
+        "snr": 5.6
+      },
+      {
+        "timestamp": "2026-03-18T10:19:01Z",
+        "temperature": 22.78,
+        "humidity": 60.12,
+        "battery": 96.1,
+        "rssi": -81.7,
+        "snr": 7.0
+      },
+      {
+        "timestamp": "2026-03-18T10:19:06Z",
+        "temperature": 22.32,
+        "humidity": 62.49,
+        "battery": 81.9,
+        "rssi": -91.0,
+        "snr": 10.7
+      }
+    ],
+    "lora_field_node_01": [
+      {
+        "timestamp": "2026-03-18T10:16:23Z",
+        "temperature": 26.1,
+        "humidity": 58.7,
+        "battery": 91.0,
+        "rssi": -88.0,
+        "snr": 8.4
+      },
+      {
+        "timestamp": "2026-03-18T10:16:35Z",
+        "temperature": 23.01,
+        "humidity": 57.17,
+        "battery": 73.5,
+        "rssi": -64.5,
+        "snr": 10.4
+      },
+      {
+        "timestamp": "2026-03-18T10:16:40Z",
+        "temperature": 24.9,
+        "humidity": 54.56,
+        "battery": 75.3,
+        "rssi": -78.8,
+        "snr": 5.3
+      },
+      {
+        "timestamp": "2026-03-18T10:16:45Z",
+        "temperature": 24.52,
+        "humidity": 60.89,
+        "battery": 74.4,
+        "rssi": -80.2,
+        "snr": 9.5
+      },
+      {
+        "timestamp": "2026-03-18T10:16:50Z",
+        "temperature": 25.33,
+        "humidity": 58.57,
+        "battery": 73.9,
+        "rssi": -59.0,
+        "snr": 10.0
+      },
+      {
+        "timestamp": "2026-03-18T10:16:55Z",
+        "temperature": 25.58,
+        "humidity": 53.62,
+        "battery": 76.8,
+        "rssi": -61.6,
+        "snr": 9.6
+      },
+      {
+        "timestamp": "2026-03-18T10:17:00Z",
+        "temperature": 25.72,
+        "humidity": 60.11,
+        "battery": 87.3,
+        "rssi": -62.4,
+        "snr": 9.3
+      },
+      {
+        "timestamp": "2026-03-18T10:17:05Z",
+        "temperature": 25.74,
+        "humidity": 55.95,
+        "battery": 84.3,
+        "rssi": -72.3,
+        "snr": 6.4
+      },
+      {
+        "timestamp": "2026-03-18T10:17:10Z",
+        "temperature": 24.22,
+        "humidity": 53.44,
+        "battery": 93.3,
+        "rssi": -73.2,
+        "snr": 9.1
+      },
+      {
+        "timestamp": "2026-03-18T10:17:15Z",
+        "temperature": 23.62,
+        "humidity": 56.51,
+        "battery": 88.4,
+        "rssi": -81.6,
+        "snr": 6.1
+      },
+      {
+        "timestamp": "2026-03-18T10:17:20Z",
+        "temperature": 23.16,
+        "humidity": 58.23,
+        "battery": 88.6,
+        "rssi": -88.1,
+        "snr": 9.5
+      },
+      {
+        "timestamp": "2026-03-18T10:17:25Z",
+        "temperature": 22.78,
+        "humidity": 56.37,
+        "battery": 98.0,
+        "rssi": -80.3,
+        "snr": 6.9
+      },
+      {
+        "timestamp": "2026-03-18T10:17:30Z",
+        "temperature": 25.89,
+        "humidity": 57.61,
+        "battery": 90.2,
+        "rssi": -68.8,
+        "snr": 7.4
+      },
+      {
+        "timestamp": "2026-03-18T10:17:35Z",
+        "temperature": 26.03,
+        "humidity": 54.44,
+        "battery": 74.0,
+        "rssi": -77.1,
+        "snr": 7.3
+      },
+      {
+        "timestamp": "2026-03-18T10:17:40Z",
+        "temperature": 25.72,
+        "humidity": 57.85,
+        "battery": 93.7,
+        "rssi": -59.9,
+        "snr": 6.7
+      },
+      {
+        "timestamp": "2026-03-18T10:17:45Z",
+        "temperature": 23.26,
+        "humidity": 57.9,
+        "battery": 88.8,
+        "rssi": -70.1,
+        "snr": 11.2
+      },
+      {
+        "timestamp": "2026-03-18T10:17:50Z",
+        "temperature": 23.95,
+        "humidity": 53.06,
+        "battery": 83.4,
+        "rssi": -75.5,
+        "snr": 10.3
+      },
+      {
+        "timestamp": "2026-03-18T10:17:55Z",
+        "temperature": 23.15,
+        "humidity": 54.66,
+        "battery": 96.4,
+        "rssi": -65.5,
+        "snr": 6.0
+      },
+      {
+        "timestamp": "2026-03-18T10:18:00Z",
+        "temperature": 25.94,
+        "humidity": 54.12,
+        "battery": 84.9,
+        "rssi": -93.6,
+        "snr": 6.9
+      },
+      {
+        "timestamp": "2026-03-18T10:18:06Z",
+        "temperature": 25.18,
+        "humidity": 59.91,
+        "battery": 95.6,
+        "rssi": -50.7,
+        "snr": 5.4
+      },
+      {
+        "timestamp": "2026-03-18T10:18:11Z",
+        "temperature": 23.04,
+        "humidity": 58.34,
+        "battery": 97.5,
+        "rssi": -57.6,
+        "snr": 7.8
+      },
+      {
+        "timestamp": "2026-03-18T10:18:16Z",
+        "temperature": 24.96,
+        "humidity": 58.86,
+        "battery": 81.5,
+        "rssi": -86.7,
+        "snr": 7.4
+      },
+      {
+        "timestamp": "2026-03-18T10:18:21Z",
+        "temperature": 24.49,
+        "humidity": 52.6,
+        "battery": 83.6,
+        "rssi": -91.4,
+        "snr": 6.4
+      },
+      {
+        "timestamp": "2026-03-18T10:18:26Z",
+        "temperature": 23.62,
+        "humidity": 57.59,
+        "battery": 92.2,
+        "rssi": -60.9,
+        "snr": 9.7
+      },
+      {
+        "timestamp": "2026-03-18T10:18:31Z",
+        "temperature": 24.68,
+        "humidity": 59.43,
+        "battery": 78.6,
+        "rssi": -76.0,
+        "snr": 8.5
+      },
+      {
+        "timestamp": "2026-03-18T10:18:36Z",
+        "temperature": 26.33,
+        "humidity": 57.93,
+        "battery": 80.8,
+        "rssi": -79.2,
+        "snr": 11.7
+      },
+      {
+        "timestamp": "2026-03-18T10:18:41Z",
+        "temperature": 22.94,
+        "humidity": 55.56,
+        "battery": 81.2,
+        "rssi": -64.0,
+        "snr": 10.6
+      },
+      {
+        "timestamp": "2026-03-18T10:18:46Z",
+        "temperature": 25.26,
+        "humidity": 59.48,
+        "battery": 84.0,
+        "rssi": -69.6,
+        "snr": 7.0
+      },
+      {
+        "timestamp": "2026-03-18T10:18:51Z",
+        "temperature": 24.51,
+        "humidity": 61.29,
+        "battery": 74.0,
+        "rssi": -85.9,
+        "snr": 7.1
+      },
+      {
+        "timestamp": "2026-03-18T10:18:56Z",
+        "temperature": 25.63,
+        "humidity": 57.96,
+        "battery": 88.3,
+        "rssi": -59.4,
+        "snr": 6.4
+      },
+      {
+        "timestamp": "2026-03-18T10:19:01Z",
+        "temperature": 24.04,
+        "humidity": 52.74,
+        "battery": 90.2,
+        "rssi": -51.4,
+        "snr": 5.9
+      },
+      {
+        "timestamp": "2026-03-18T10:19:06Z",
+        "temperature": 22.43,
+        "humidity": 60.47,
+        "battery": 97.4,
+        "rssi": -64.8,
+        "snr": 11.0
+      }
+    ]
+  },
+  "commands": []
+}

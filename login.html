@@ -1,70 +1,157 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Login - SmartFarm</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="auth-body">
+  <div class="auth-card">
+    <h2>SmartFarm Login</h2>
+    <p class="muted">Sign in to load your role, farm scope, and dashboard context.</p>
 
-<div class="auth-card">
-  <h2>🌿 SmartFarm Login</h2>
+    <input id="username" placeholder="Username" class="auth-input" autocomplete="username" />
+    <input id="password" type="password" placeholder="Password" class="auth-input" autocomplete="current-password" />
 
-  <input id="username" placeholder="Username" class="auth-input"/>
-  <input id="password" type="password" placeholder="Password" class="auth-input"/>
+    <div class="auth-actions">
+      <button onclick="login()" class="btn btn-primary">Login</button>
+      <p class="muted">No account? <a href="register.html">Register</a></p>
+    </div>
 
-  <button onclick="login()" class="btn btn-primary auth-btn">
-    Login
-  </button>
-
-  <p class="muted">
-    No account?
-    <a href="register.html" class="link">Register</a>
-  </p>
-
-  <p id="msg" class="auth-msg"></p>
-</div>
+    <p id="msg" class="auth-msg"></p>
+  </div>
 
 <script>
+function resolveApiBase() {
+  const explicitApiBase =
+    window.SMARTFARM_API_BASE ||
+    document.querySelector('meta[name="api-base"]')?.content ||
+    "";
+  if (explicitApiBase) return explicitApiBase.replace(/\/$/, "");
+
+  const { origin, protocol, port } = window.location;
+  if (!origin || origin === "null" || protocol === "file:") {
+    return "http://127.0.0.1:8000";
+  }
+  if (port && !["80", "443", "8000"].includes(port)) {
+    return "http://127.0.0.1:8000";
+  }
+  return origin.replace(/\/$/, "");
+}
+
+const API_BASE = resolveApiBase();
+const usernameEl = document.getElementById("username");
+const passwordEl = document.getElementById("password");
+const msgEl = document.getElementById("msg");
+
+function setMsg(text, ok = false){
+  msgEl.style.color = ok ? "#2d9251" : "#bb404f";
+  msgEl.textContent = text;
+}
+
+function showStatusFromQuery(){
+  const params = new URLSearchParams(window.location.search);
+  const reason = params.get("reason");
+
+  if(reason === "expired"){
+    setMsg("Session expired. Please log in again.");
+  } else if(reason === "backend"){
+    setMsg("Backend is unavailable. Please start the server and try again.");
+  } else if(reason === "logout"){
+    setMsg("You have logged out.", true);
+  } else if(reason === "registered"){
+    setMsg("Registration successful. Please log in.", true);
+  }
+}
+
 async function login(){
-  const u = username.value.trim();
-  const p = password.value.trim();
+  const u = usernameEl.value.trim();
+  const p = passwordEl.value;
 
   if(!u || !p){
-    msg.innerText="Enter username & password";
+    setMsg("Enter username and password.");
     return;
   }
 
+  setMsg("");
   const form = new FormData();
-  form.append("username",u);
-  form.append("password",p);
+  form.append("username", u);
+  form.append("password", p);
 
-  const res = await fetch("http://127.0.0.1:8000/login",{
-    method:"POST",
-    body:form
-  });
+  try{
+    const res = await fetch(`${API_BASE}/login`, { method:"POST", body:form });
+    const raw = await res.text();
+    let data = null;
+    try { data = raw ? JSON.parse(raw) : null; } catch (_) {}
 
-  const data = await res.json();
+    if(res.ok && data?.access_token){
+      localStorage.setItem("token", data.access_token);
+      try {
+        const bootstrap = await fetch(`${API_BASE}/dashboard/bootstrap`, {
+          headers: { Authorization:`Bearer ${data.access_token}` }
+        });
+        const bootstrapData = await bootstrap.json();
+        const routeMap = {
+          overview: "index.html",
+          farms: "farms.html",
+          monitoring: "monitoring.html",
+          insights: "insights.html",
+          tasks: "tasks.html",
+          devices: "devices.html",
+          alerts: "alerts.html",
+          settings: "settings.html",
+          performance: "performance.html",
+          users: "users.html",
+          fields: "fields.html",
+          story: "story.html",
+          sustainability: "sustainability.html",
+          gallery: "gallery.html"
+        };
+        const preferred = bootstrapData?.user?.preferences?.landing_page || bootstrapData?.user?.landing_view || "overview";
+        window.location = routeMap[preferred] || "index.html";
+      } catch (_) {
+        window.location = "index.html";
+      }
+      return;
+    }
 
-  if(res.ok){
-    console.log("TOKEN:",data.access_token);
-
-    localStorage.setItem("token",data.access_token);
-
-    // ⭐确认存成功
-    console.log("Saved:",localStorage.getItem("token"));
-
-    window.location="index.html";
-  }else{
-    msg.innerText="Login failed";
+    setMsg(data?.detail || raw || "Login failed.");
+  } catch(err){
+    setMsg("Cannot connect to backend.");
   }
 }
+
+async function redirectIfLoggedIn(){
+  const token = localStorage.getItem("token");
+  if(!token){
+    showStatusFromQuery();
+    return;
+  }
+
+  try{
+    const res = await fetch(`${API_BASE}/me`, {
+      headers:{ Authorization:`Bearer ${token}` }
+    });
+
+    if(res.ok){
+      window.location = "index.html";
+      return;
+    }
+    if(res.status === 401){
+      localStorage.removeItem("token");
+    }
+  } catch (_) {}
+  showStatusFromQuery();
+}
+
+[usernameEl, passwordEl].forEach((el) => {
+  el.addEventListener("keydown", (e) => {
+    if(e.key === "Enter") login();
+  });
+});
+
+redirectIfLoggedIn();
 </script>
-
-
-
-
 </body>
 </html>

@@ -1,0 +1,28 @@
+{
+  "pinkie000": {
+    "password_hash": "$pbkdf2-sha256$29000$eS.FUAqB8J5Tak1JCQEghA$FspGX4qM94MznRN8Ae5WQLGwlF3DOlj5TZBuvVIot40",
+    "display_name": "pinkie000",
+    "role": "farm_manager",
+    "preferences": {
+      "theme_palette": "meadow",
+      "background_style": "mist",
+      "avatar_style": "initials",
+      "dashboard_density": "comfortable",
+      "default_time_range": "24h",
+      "landing_page": "overview"
+    },
+    "custom_farms": [],
+    "farm_ids": [
+      "green_valley"
+    ],
+    "plot_scope": {
+      "green_valley": [
+        "gv_north",
+        "gv_south",
+        "gv_east"
+      ]
+    },
+    "default_farm_id": "green_valley",
+    "default_plot_id": "all"
+  }
+}

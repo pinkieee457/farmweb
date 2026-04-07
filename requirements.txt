@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-jose
+passlib
+requests
+pandas
+numpy
+scikit-learn
+torch
